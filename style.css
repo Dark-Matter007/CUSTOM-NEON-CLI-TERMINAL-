@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === GLOBAL STYLES === */
+body {
+  background-color: #050505;
+  color: #00fff7;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+  position: relative;
+}
+
+/* === GRID BACKGROUND === */
+.grid-bg {
+  background-image: radial-gradient(rgba(0, 255, 247, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* === NEON EFFECT === */
+.neon-glow {
+  text-shadow: 0 0 6px #00fff7, 0 0 12px #00fff7, 0 0 24px #00fff7;
+}
+
+/* === SCANLINE OVERLAY === */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* === ANIMATIONS === */
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 0 0 8px #00fff7, 0 0 16px #00fff7;
+  }
+  50% {
+    text-shadow: 0 0 2px #00fff7, 0 0 6px #00fff7;
+  }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.3;
+  }
+}
+
+/* === CLASS HELPERS === */
+.neon-pulse {
+  animation: neonPulse 2.5s infinite ease-in-out;
+}
+
+.flicker {
+  animation: flicker 3s infinite;
+}
+
+/* === FPS COUNTER === */
+.fps-counter {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 0.8rem;
+  color: #00fff7;
+  text-shadow: 0 0 6px #00fff7, 0 0 12px #00fff7;
+  z-index: 10;
+}
+
+/* === NETWORK GLOBE === */
+.globe-container {
+  animation: neonPulse 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px #00fff7) drop-shadow(0 0 25px #00fff7);
+}
+
+/* === TERMINAL PANEL === */
+.xterm {
+  font-family: 'Share Tech Mono', monospace !important;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #00fff7;
+}
+.xterm .xterm-viewport {
+  background-color: #050505 !important;
+}
+
+/* === SCROLLBAR STYLING === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 247, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 247, 0.7);
+}
+
+/* === FADE ANIMATION === */
+.transition-opacity {
+  transition: opacity 2s ease-in-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: brightness(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 2s ease-out forwards;
+}
+
+
+@keyframes logo-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+    filter: brightness(0.6) blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(10px);
+    filter: brightness(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+}
+
+.animate-logo-slide {
+  animation: logo-slide 1.8s ease-out forwards;
+}
+
+.text-neon-glow {
+  color: #00fff7;
+  text-shadow: 0 0 10px #00fff7, 0 0 20px #00fff7, 0 0 40px #00fff7;
+}
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

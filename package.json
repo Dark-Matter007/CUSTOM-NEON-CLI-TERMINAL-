@@ -1,0 +1,56 @@
+{
+  "name": "cyberpunk-terminal",
+  "version": "1.0.0",
+  "description": "Futuristic cyberpunk terminal built with Electron + React + TailwindCSS.",
+  "main": "electron/main.js",
+  "source": "src/index.html",
+  "author": "You",
+  "license": "MIT",
+  "targets": {
+    "default": {
+      "context": "browser",
+      "includeNodeModules": true,
+      "distDir": "build",
+      "publicUrl": "./"
+    },
+    "main": false
+  },
+  "scripts": {
+    "clean": "rimraf .parcel-cache build",
+    "dev": "parcel serve ./src/index.html --dist-dir build --port 1234",
+    "build": "parcel build ./src/index.html --dist-dir build --public-url ./",
+    "start": "electron .",
+    "cyber": "npm run clean && npm run build && npm start"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "chart.js": "^4.5.1",
+    "electron": "^29.4.6",
+    "howler": "^2.2.4",
+    "html2canvas": "^1.4.1",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^18.3.1",
+    "systeminformation": "^5.27.11",
+    "tailwindcss": "^3.4.18",
+    "three": "^0.159.0",
+    "xterm": "^5.3.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.17",
+    "electron-packager": "^17.1.2",
+    "events": "^3.3.0",
+    "https-browserify": "^1.0.0",
+    "os-browserify": "^0.3.0",
+    "parcel": "^2.16.1",
+    "path-browserify": "^1.0.1",
+    "postcss": "^8.4.31",
+    "process": "^0.11.10",
+    "rimraf": "^5.0.10",
+    "stream-http": "^3.2.0",
+    "url": "^0.11.4",
+    "util": "^0.12.5"
+  }
+}
