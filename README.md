@@ -45,3 +45,7 @@ Make it more technical
 Simplify it for college submission
 
 Add installation & usage sections
+
+RUN:
+npm install
+npm start
